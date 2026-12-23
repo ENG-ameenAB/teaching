@@ -4,7 +4,7 @@ const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const cfg={
  profile:['الاسم والتواصل','اكتب بيانات التواصل بدقة. استخدم رقمًا دوليًا. تبقى الصورة الأصلية دون أي فلاتر.',['name','full','role','place','phone','email','linkedin','portrait']],
  bio:['النبذة','تظهر المقدمة في بداية الموقع والملخص في قسم التعريف والسيرة.',['intro','summary']],
- lesson:['الدرس والفيديو','أضف رابط YouTube مع توقيت البداية. الرسم والأسئلة مخصّصان لدرس التماثل.',['story','lesson','video','segment','videoNote']],
+ sample:['الدرس والفيديو','أضف رابط YouTube مع توقيت البداية. الرسم والأسئلة مخصّصان لدرس التماثل.',['story','lesson','video','segment','videoNote']],
  a:['المراحل','اسم كل مرحلة في قسم التعريف.',['stage']],
  work:['الخبرات','كل خبرة مستقلة. اكتب كل مسؤولية في سطر جديد.',['title','org','time','points']],
  degrees:['التعليم','أضف المؤهّل والمؤسّسة والفترة. احتفظ بالمستندات الشخصية خارج الموقع.',['title','org','time']],
@@ -17,7 +17,7 @@ const key='teaching-notebook-v1', hist=[],redo=[],frame=$('iframe');
 let D,original,section='profile',index=0,arabic=false,debounce,flash,ready=false,docID,storedBase;
 const enc=d=>JSON.stringify(d);
 function note(t){$('#message').textContent=t;clearTimeout(flash);flash=setTimeout(()=>$('#message').textContent='',3800)}
-function preview(){if(ready&&D)frame.contentWindow.postMessage({teaching:D,ar:arabic},location.origin)}
+function preview(){if(ready&&D)frame.contentWindow.postMessage({teaching:D,ar:arabic,section,index},location.origin)}
 window.addEventListener('message',ev=>{if(ev.source===frame.contentWindow&&ev.origin===location.origin&&ev.data?.ready){ready=true;preview()}});
 frame.onload=()=>{ready=true;preview()};
 function changes(){
@@ -42,7 +42,7 @@ function field(k,value,i){
 function render(){
  const [header,help,fields]=cfg[section],arr=D[section],many=Array.isArray(arr);
  $('nav').innerHTML=Object.entries(cfg).map(([k,c])=>'<button data-nav="'+k+'" aria-pressed="'+(k===section)+'">'+c[0]+'</button>').join('');
- $$('[data-nav]').forEach(b=>b.onclick=()=>{section=b.dataset.nav;index=0;render();$('#workspace').scrollTop=0});
+ $$('[data-nav]').forEach(b=>b.onclick=()=>{section=b.dataset.nav;index=0;render();$('#workspace').scrollTop=0;preview()});
  $('#title').textContent=header;$('#note').textContent=help;
  let form='';
  if(many){
@@ -57,7 +57,7 @@ function render(){
  else form+='<div class="field">'+(Array.isArray(v)?v.map((x,j)=>field(k,x,j)).join(''):field(k,v,null))+'</div>'
  }
  $('#form').innerHTML=form;
- if($('#item'))$('#item').onchange=e=>{index=+e.target.value;render()};
+ if($('#item'))$('#item').onchange=e=>{index=+e.target.value;render();preview()};
  if($('#add'))$('#add').onclick=()=>{
   remember();const row={};for(const k of fields)row[k]=k==='group'?'practice':['url','alt'].includes(k)?'':['',''];
   if(section==='records')row.id='r'+Date.now();index=arr.push(row)-1;render();changes();$('#form input')?.focus()
@@ -69,7 +69,7 @@ function render(){
  }
  if($('#group'))$('#group').onchange=ev=>{remember();r.group=ev.target.value;changes()};
  $$('[data-field]').forEach(f=>{let saved=false;f.onblur=()=>saved=false;f.oninput=()=>{
-  if(!saved){remember();saved=true}
+  if(!saved){remember();saved=true}else redo.length=0
   const k=f.dataset.field,part=f.dataset.part;if(part==='')r[k]=f.value;else r[k][part]=f.value;
   if(['url','alt'].includes(k))delete r.source;
   if(k==='title'||k==='stage')$('#item').options[index].textContent=(index+1)+' · '+(r[k][1]||r[k][0]);
@@ -91,6 +91,7 @@ function validate(d){
    else if(k==='email')ok=text(v)&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
    else if(k==='segment')ok=text(v)&&v.trim();
    else ok=pair(v);
+   if(k==='video'&&ok){const u=new URL(v);ok=/^(www\.|m\.)?youtube\.com$/.test(u.hostname)?/^[\w-]{11}$/.test(u.searchParams.get('v')):u.hostname==='youtu.be'&&/^\/[\w-]{11}$/.test(u.pathname)}
    if(!ok)return [name,list.length>1?String(j+1):'',labels[k]].join(' ');
   }
  }

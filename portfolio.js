@@ -102,7 +102,7 @@ function graph(){
  const dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="5.5" stroke="#fff" stroke-width="2" fill="'+c+'"/>';
  const fmt=x=>String(+x.toFixed(3)).replace('-','−');
  function paint(){
- const x=+$('#x').value,f=examples[which][1],Y=y=>132-y*19,X=x=>230+x*76;
+ const x=+$('#x').value,f=examples[which][1],Y=y=>132-y*(which===1?12:19),X=x=>230+x*76;
  let u=X(-x),v=Y(f(-x)),p=X(x),q=Y(f(x)),a='#b54721',b='#163cbb';
  let s='';for(let i=-6;i<=6;i++)s+=path('M'+(230+i*38)+' 0v239','#dce1ef');for(let i=-6;i<=5;i++)s+=path('M0 '+(132+i*19)+'h460','#dce1ef');
  s+=path('M0 132h460m-230 -132v239','#6c7591',1.2)+'<text x="446" y="124">x</text><text x="239" y="13">y</text>';
@@ -125,10 +125,10 @@ function graph(){
 
 // Each record gets an original line engraving. The source document stays separate.
 function printArt(rec){
- const n=Array.from(rec.id).reduce((s,c)=>s*3+c.charCodeAt(0),0)%97, k=n%5+3;
- const v=(n%8)+1;let art='';
+ const n=Array.from(rec.id).reduce((s,c)=>(s*7+c.charCodeAt(0))%113,0), k=n%7+2;
+ const v=(n%9)+1;let art='';
  for(let i=0;i<26;i++){
- const a=(180/(k+1))*i/26,r=77-1.18*i;
+ const a=((160+n%6*50)/(k+1))*i/26,r=77-1.18*i;
  let d='';
  for(let j=0;j<=170;j++){
  const w=j*Math.PI/85,delta=r*(1+(.12+.013*v)*Math.cos((k+1)*w));
@@ -212,7 +212,7 @@ function record(r){
  }
 }
 function film(){
- const url=new URL(D.video),id=url.hostname==='youtu.be'?url.pathname.slice(1):url.searchParams.get('v'),start=parseInt(url.searchParams.get('t'))||0;
+ if(!safe(D.video))return msg(tr('Check the video link.','تحقّق من رابط الفيديو.'));const url=new URL(D.video),id=url.hostname==='youtu.be'?url.pathname.slice(1):url.searchParams.get('v'),start=parseInt(url.searchParams.get('t'))||0;
  const v=/^[\w-]{11}$/.test(id)?'<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?start='+start+'&rel=0" title="'+t(D.lesson)+'" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>':'';
  popup('video',t(D.lesson),v+'<p dir="ltr">'+esc(D.segment)+'</p>'+link(D.video,tr('Watch on YouTube','المشاهدة على يوتيوب')))
 }
@@ -249,9 +249,23 @@ async function showCV(){
  }catch{if($('#resume'))el('#resume','<a href="'+mail()+'">Request a copy by email</a>')}
 }
 function start(data){D=data;cards.clear();render()}
+function showEdit(ev){
+ if(ev.origin!==location.origin||ev.source!==parent||!ev.data?.teaching)return;
+ const {section,index,teaching}=ev.data;ar=!!ev.data.ar;
+ if(sheet.open)shut();
+ category='all';keyQ='';limit=section==='records'?Math.max(index+1,6):6;
+ start(teaching);
+ const sel=({profile:'.intro',bio:'#about',sample:'#lesson',a:'.levels',work:'.timeline article',degrees:'.degree',skills:'.foundation details',records:'.record'})[section];
+ const node=$$(sel||'.intro')[index]||$(sel||'.intro');
+ if(node){
+  if(section==='skills')node.open=true;
+  node.scrollIntoView({block:section==='profile'||section==='sample'?'start':'center',behavior:'instant'});
+  if(section!=='profile'&&section!=='sample')node.classList.add('selectedPreview');
+ }
+}
 window.addEventListener('hashchange',()=>{if(D)route()});
 if(preview){
- window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data?.teaching){ar=!!e.data.ar;start(e.data.teaching)}});
+ window.addEventListener('message',showEdit);
  parent.postMessage({ready:true},location.origin)
 }else{
  try{ar=localStorage.getItem('learning.lang')==='ar'}catch{}

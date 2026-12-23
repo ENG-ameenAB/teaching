@@ -3,7 +3,7 @@ function sculpture(root, ar){
  const c=root.querySelector('canvas'), g=c.getContext('2d'), ctl=root.querySelector('.plate');
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const names=ar?['سطح سرجي','شريط موبيوس','موجة دائرية']:['Saddle surface','Möbius strip','Circular wave'];
- const labels=['z = x² − y²','u = 0 … 2π','z = cos(3r)'];
+ const labels=['z = x² − y²','u = 0 … 2π','r² = x² + y²'];
  let fig=0,yaw=.44,tilt=.41,clock=0,play=!motion.matches,active=false,frame=0,last=0,drag=null,drift=0;
  const {cos,sin,PI,abs}=Math;
  function draw(){

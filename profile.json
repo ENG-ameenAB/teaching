@@ -1,0 +1,701 @@
+{
+  "name": [
+    "Ameen Ababneh",
+    "أمين عبابنة"
+  ],
+  "full": [
+    "Ameen Mohammed Ababneh",
+    "أمين محمد عبابنة"
+  ],
+  "role": [
+    "Mathematics & Computer Science Educator",
+    "معلّم الرياضيات وعلوم الحاسوب"
+  ],
+  "place": [
+    "Amman, Jordan",
+    "عمّان، الأردن"
+  ],
+  "phone": "+962 79 106 0412",
+  "email": "ameenababneh22@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/ameen-ababneh-677896254/",
+  "portrait": "assets/ameen.png",
+  "intro": [
+    "I teach mathematics and computer science. I like to start with a question students can test, then ask them to explain why the answer holds.",
+    "أُدرّس الرياضيات وعلوم الحاسوب. أبدأ بسؤال يستطيع الطلبة اختباره، ثم أطلب منهم تفسير سبب صحّة الإجابة."
+  ],
+  "a": [
+    [
+      "Basic education",
+      "المرحلة الأساسية"
+    ],
+    [
+      "Secondary education",
+      "المرحلة الثانوية"
+    ]
+  ],
+  "story": [
+    "In my lesson on symmetry, I write x² + x on the board. The square looks familiar. But what happens to the other term when x changes sign? That small detail gives us a reason to test both definitions.",
+    "في درس التماثل أكتب على اللوح ‎x² + x‎. شكل المربّع مألوف، لكن ماذا يحدث للحدّ الآخر عندما تتغيّر إشارة ‎x‎؟ هذا التفصيل الصغير يدعونا إلى اختبار التعريفين."
+  ],
+  "summary": [
+    "Mathematics graduate with teaching internships in mathematics and computer studies across basic and secondary education. Uses digital whiteboards to connect graphs with algebra, then checks understanding through short tasks. Trained in inclusive and differentiated instruction at Queen Rania Teacher Academy.",
+    "خرّيج رياضيات لديه خبرتان تدريبيتان منفصلتان في تدريس الرياضيات والحاسوب للمرحلتين الأساسية والثانوية. يستخدم اللوح الرقمي والأسئلة المتدرّجة ومتابعة التقدّم، وأتمّ دورات في أكاديمية الملكة رانيا لتدريب المعلّمين."
+  ],
+  "lesson": [
+    "Even, odd, or neither?",
+    "زوجي أم فردي أم لا هذا ولا ذاك؟"
+  ],
+  "video": "https://youtu.be/mWjt0kp4_e0?t=432",
+  "videoNote": [
+    "Compare graphs, substitute −x and test both definitions for f(x) = x² + x on a digital whiteboard.",
+    "تابع المقارنة بين الرسمين ثم التعويض بـ ‎−x‎ واختبار كل تعريف على اللوح الرقمي."
+  ],
+  "segment": "07:12 – 10:00",
+  "work": [
+    {
+      "title": [
+        "Mathematics teaching intern",
+        "متدرّب في تدريس الرياضيات"
+      ],
+      "org": [
+        "Ministry of Youth, Irbid, Jordan",
+        "وزارة الشباب، إربد، الأردن"
+      ],
+      "time": [
+        "6 months",
+        "٦ أشهر"
+      ],
+      "points": [
+        "Prepared interactive lessons and digital review materials for students working at different paces.\nChecked understanding and tracked individual progress using digital tools.",
+        "أعددت خطط دروس تفاعلية ومواد مراجعة رقمية تراعي اختلاف سرعة التعلّم.\nقيّمت فهم الطلبة وتابعت تقدّم كل طالب باستخدام أدوات رقمية."
+      ]
+    },
+    {
+      "title": [
+        "Computer studies teaching intern",
+        "متدرّب في تدريس الحاسوب"
+      ],
+      "org": [
+        "Ministry of Youth, Irbid, Jordan",
+        "وزارة الشباب، إربد، الأردن"
+      ],
+      "time": [
+        "6 months",
+        "٦ أشهر"
+      ],
+      "points": [
+        "Taught computer fundamentals, office applications and web navigation.\nDesigned practical tasks that let students demonstrate a skill on the computer.",
+        "درّست أساسيات الحاسوب والبرامج المكتبية وتصفّح الإنترنت.\nصمّمت أنشطة عملية يطبّق فيها الطلبة المهارة بأنفسهم على الحاسوب."
+      ]
+    },
+    {
+      "title": [
+        "Darb.tech CyberOps trainee",
+        "متدرّب عمليات الأمن السيبراني في Darb.tech"
+      ],
+      "org": [
+        "Istidama Consulting",
+        "استدامة للاستشارات"
+      ],
+      "time": [
+        "23 Aug 2026 – Present",
+        "٢٣ آب ٢٠٢٦ – الآن"
+      ],
+      "points": [
+        "Analyse logs and network traffic and investigate incidents in scenario-based labs.\nCybersecurity & Digital Forensics Programme, 920 hours planned through 4 February 2027.",
+        "أتدرّب على تحليل السجلّات ومراقبة الشبكات والتحقيق في الحوادث من خلال مختبرات تحاكي مواقف عملية.\nبرنامج الأمن السيبراني والأدلّة الجنائية الرقمية، بخطّة من ٩٢٠ ساعة يُتوقّع انتهاؤها في ٤ شباط ٢٠٢٧."
+      ]
+    }
+  ],
+  "degrees": [
+    {
+      "title": [
+        "B.Sc. in Mathematics",
+        "بكالوريوس الرياضيات"
+      ],
+      "org": [
+        "Jordan University of Science and Technology",
+        "جامعة العلوم والتكنولوجيا الأردنية"
+      ],
+      "time": [
+        "Oct 2021 – Jun 2026",
+        "تشرين الأول ٢٠٢١ – حزيران ٢٠٢٦"
+      ]
+    },
+    {
+      "title": [
+        "Diploma in Information Security and Networks",
+        "دبلوم أمن المعلومات والشبكات"
+      ],
+      "org": [
+        "Al-Balqa Applied University",
+        "جامعة البلقاء التطبيقية"
+      ],
+      "time": [
+        "2022 – 2024",
+        "٢٠٢٢ – ٢٠٢٤"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "title": [
+        "Teaching practice",
+        "ممارسات التدريس"
+      ],
+      "body": [
+        "Differentiated instruction, inquiry, STEAM, classroom management, formative assessment and progress tracking",
+        "التعليم المتمايز والاستقصاء ودمج STEAM وإدارة الصف والتقويم التكويني ومتابعة التقدّم"
+      ]
+    },
+    {
+      "title": [
+        "Mathematics",
+        "أدوات الرياضيات"
+      ],
+      "body": [
+        "GeoGebra, Desmos, Wolfram Mathematica, Minitab, Excel, LaTeX and Overleaf",
+        "GeoGebra، Desmos، Wolfram Mathematica، Minitab، Excel، LaTeX، Overleaf"
+      ]
+    },
+    {
+      "title": [
+        "Digital learning",
+        "التعلّم الرقمي"
+      ],
+      "body": [
+        "TalentLMS, Nearpod, Quizizz, Kahoot!, PhET, Miro and AI-assisted lesson planning",
+        "TalentLMS، Nearpod، Quizizz، Kahoot!، PhET، Miro وتخطيط الدروس بمساعدة الذكاء الاصطناعي"
+      ]
+    },
+    {
+      "title": [
+        "Computing",
+        "الحوسبة"
+      ],
+      "body": [
+        "Python, C++, HTML/CSS, Git, GitHub, Linux, TCP/IP, DNS, subnetting and network traffic analysis",
+        "بايثون وC++ وHTML/CSS وGit وGitHub ولينكس وبروتوكولات الشبكات وتقسيمها وتحليل حركة البيانات"
+      ]
+    },
+    {
+      "title": [
+        "Languages",
+        "اللغات"
+      ],
+      "body": [
+        "Arabic (native) and English (professional proficiency)",
+        "العربية لغة أم والإنجليزية بمستوى مهني"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "8",
+      "group": "practice",
+      "title": [
+        "Differentiated Instruction",
+        "التعليم المتمايز"
+      ],
+      "org": [
+        "Queen Rania Teacher Academy",
+        "أكاديمية الملكة رانيا لتدريب المعلمين"
+      ],
+      "type": [
+        "Course",
+        "دورة"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "26",
+      "group": "math",
+      "title": [
+        "Teaching Mathematics Electronically",
+        "أساليب تدريس الرياضيات إلكترونيًا"
+      ],
+      "org": [
+        "JUST, Yarmouk University & Irbid Governorate Council",
+        "جامعة العلوم والتكنولوجيا وجامعة اليرموك ومجلس محافظة إربد"
+      ],
+      "type": [
+        "Workshop",
+        "ورشة تدريبية"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "7",
+      "group": "practice",
+      "title": [
+        "Foundations of Inclusive Learning",
+        "أساسيات التعليم الدامج"
+      ],
+      "org": [
+        "Queen Rania Teacher Academy",
+        "أكاديمية الملكة رانيا لتدريب المعلمين"
+      ],
+      "type": [
+        "Course",
+        "دورة"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "14",
+      "group": "practice",
+      "title": [
+        "Data Teams to Improve Teaching and Learning",
+        "فرق البيانات لتحسين التعلّم والتعليم"
+      ],
+      "org": [
+        "Queen Rania Teacher Academy",
+        "أكاديمية الملكة رانيا لتدريب المعلمين"
+      ],
+      "type": [
+        "Course",
+        "دورة"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "27",
+      "group": "math",
+      "title": [
+        "School Mathematics Competition",
+        "مسابقة الرياضيات لمدارس وزارة التربية والتعليم"
+      ],
+      "org": [
+        "Irbid Governorate Council & JUST",
+        "مجلس محافظة إربد وجامعة العلوم والتكنولوجيا الأردنية"
+      ],
+      "type": [
+        "Competition supervision",
+        "إشراف على مسابقة"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "10",
+      "group": "math",
+      "title": [
+        "STEAM in Education",
+        "منحى STEAM في التعليم"
+      ],
+      "org": [
+        "Queen Rania Teacher Academy",
+        "أكاديمية الملكة رانيا لتدريب المعلمين"
+      ],
+      "type": [
+        "Course",
+        "دورة"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "12",
+      "group": "practice",
+      "title": [
+        "The Art of Managing the Educational Environment",
+        "فن إدارة البيئة التعليمية"
+      ],
+      "org": [
+        "Queen Rania Teacher Academy",
+        "أكاديمية الملكة رانيا لتدريب المعلمين"
+      ],
+      "type": [
+        "Course",
+        "دورة"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "13",
+      "group": "practice",
+      "title": [
+        "Design Thinking for Effective Learning",
+        "التفكير التصميمي لتعلّم فعّال"
+      ],
+      "org": [
+        "Queen Rania Teacher Academy",
+        "أكاديمية الملكة رانيا لتدريب المعلمين"
+      ],
+      "type": [
+        "Course",
+        "دورة"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "16",
+      "group": "practice",
+      "title": [
+        "Essential Keys to Enhancing Children’s Reading Skills",
+        "مفاتيح أساسية لتعزيز مهارات القراءة لدى الأطفال"
+      ],
+      "org": [
+        "Queen Rania Teacher Academy",
+        "أكاديمية الملكة رانيا لتدريب المعلمين"
+      ],
+      "type": [
+        "Course",
+        "دورة"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "9",
+      "group": "digital",
+      "title": [
+        "Artificial Intelligence in Education",
+        "الذكاء الاصطناعي في التعليم"
+      ],
+      "org": [
+        "Queen Rania Teacher Academy",
+        "أكاديمية الملكة رانيا لتدريب المعلمين"
+      ],
+      "type": [
+        "Course",
+        "دورة"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "11",
+      "group": "digital",
+      "title": [
+        "Prompt Engineering in Education",
+        "هندسة الأوامر في التعليم"
+      ],
+      "org": [
+        "Queen Rania Teacher Academy",
+        "أكاديمية الملكة رانيا لتدريب المعلمين"
+      ],
+      "type": [
+        "Course in Arabic",
+        "دورة بالعربية"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "15",
+      "group": "digital",
+      "title": [
+        "Social Media in Education",
+        "وسائل التواصل الاجتماعي في التعليم"
+      ],
+      "org": [
+        "Queen Rania Teacher Academy",
+        "أكاديمية الملكة رانيا لتدريب المعلمين"
+      ],
+      "type": [
+        "Course",
+        "دورة"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "17",
+      "group": "digital",
+      "title": [
+        "Digital Culture and Online Work",
+        "مقدمة إلى الثقافة الرقمية وأساسيات العمل عبر الإنترنت"
+      ],
+      "org": [
+        "Queen Rania Teacher Academy",
+        "أكاديمية الملكة رانيا لتدريب المعلمين"
+      ],
+      "type": [
+        "Course",
+        "دورة"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "23",
+      "group": "math",
+      "title": [
+        "Mathematical Modelling and Operations Research",
+        "النمذجة الرياضية وبحوث العمليات"
+      ],
+      "org": [
+        "Jordan University of Science and Technology",
+        "جامعة العلوم والتكنولوجيا الأردنية"
+      ],
+      "type": [
+        "Course",
+        "دورة"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "24",
+      "group": "math",
+      "title": [
+        "LaTeX for Mathematical Typesetting",
+        "كتابة الرياضيات باستخدام LaTeX"
+      ],
+      "org": [
+        "Jordan University of Science and Technology",
+        "جامعة العلوم والتكنولوجيا الأردنية"
+      ],
+      "type": [
+        "English and Arabic",
+        "بالإنجليزية والعربية"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "20",
+      "group": "digital",
+      "title": [
+        "Advanced Excel",
+        "إكسل المتقدّم"
+      ],
+      "org": [
+        "Edraak",
+        "إدراك"
+      ],
+      "type": [
+        "Course",
+        "دورة"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "icdl",
+      "group": "digital",
+      "title": [
+        "ICDL",
+        "الرخصة الدولية لقيادة الحاسوب"
+      ],
+      "org": [
+        "Edraak",
+        "إدراك"
+      ],
+      "type": [
+        "Course",
+        "دورة"
+      ],
+      "url": "",
+      "alt": ""
+    },
+    {
+      "id": "ccda",
+      "group": "cyber",
+      "title": [
+        "Certified Cyber Defense Analyst (CCDA)",
+        "محلّل الدفاع السيبراني المعتمد (CCDA)"
+      ],
+      "org": [
+        "CyberWarFare Labs",
+        "CyberWarFare Labs"
+      ],
+      "type": [
+        "Professional certification",
+        "شهادة مهنية"
+      ],
+      "url": "",
+      "alt": ""
+    },
+    {
+      "id": "crts",
+      "group": "cyber",
+      "title": [
+        "Certified Red Team Specialist (CRTS V2)",
+        "أخصائي الفريق الأحمر المعتمد (CRTS V2)"
+      ],
+      "org": [
+        "CyberWarFare Labs",
+        "CyberWarFare Labs"
+      ],
+      "type": [
+        "Professional certification",
+        "شهادة مهنية"
+      ],
+      "url": "",
+      "alt": ""
+    },
+    {
+      "id": "sec0",
+      "group": "cyber",
+      "title": [
+        "Pre Security (SEC0)",
+        "أساسيات الأمن السيبراني (SEC0)"
+      ],
+      "org": [
+        "TryHackMe",
+        "TryHackMe"
+      ],
+      "type": [
+        "Completed",
+        "مكتمل"
+      ],
+      "url": "",
+      "alt": ""
+    },
+    {
+      "id": "18",
+      "group": "cyber",
+      "title": [
+        "Cyber Warriors · Capture the Flag",
+        "محاربو الفضاء السيبراني · تحديات التقاط العلم"
+      ],
+      "org": [
+        "National Cyber Security Center, Jordan",
+        "المركز الوطني للأمن السيبراني، الأردن"
+      ],
+      "type": [
+        "40 hours of training",
+        "٤٠ ساعة تدريبية"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "19",
+      "group": "cyber",
+      "title": [
+        "Cybersecurity training for defenders",
+        "تدريب في الدفاع السيبراني"
+      ],
+      "org": [
+        "National Cyber Security Center, Jordan",
+        "المركز الوطني للأمن السيبراني، الأردن"
+      ],
+      "type": [
+        "25 hours of training",
+        "٢٥ ساعة تدريبية"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "challenge",
+      "group": "cyber",
+      "title": [
+        "Cyber Challenge",
+        "التحدي السيبراني"
+      ],
+      "org": [
+        "National Cyber Security Center, Jordan",
+        "المركز الوطني للأمن السيبراني، الأردن"
+      ],
+      "type": [
+        "Participation · 2022",
+        "مشاركة · ٢٠٢٢"
+      ],
+      "url": "",
+      "alt": ""
+    },
+    {
+      "id": "sec1",
+      "group": "cyber",
+      "title": [
+        "Cyber Security 101 (SEC1 track)",
+        "مسار أساسيات الأمن السيبراني (SEC1)"
+      ],
+      "org": [
+        "TryHackMe",
+        "TryHackMe"
+      ],
+      "type": [
+        "In progress",
+        "قيد التعلّم"
+      ],
+      "url": "",
+      "alt": ""
+    },
+    {
+      "id": "21",
+      "group": "other",
+      "title": [
+        "Entrepreneurship and Employment",
+        "الريادة والتشغيل"
+      ],
+      "org": [
+        "KAFD / INJAZ",
+        "صندوق الملك عبدالله الثاني للتنمية / إنجاز"
+      ],
+      "type": [
+        "Programme",
+        "برنامج"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "22",
+      "group": "other",
+      "title": [
+        "Company Establishment",
+        "تأسيس الشركة"
+      ],
+      "org": [
+        "KAFD / INJAZ",
+        "صندوق الملك عبدالله الثاني للتنمية / إنجاز"
+      ],
+      "type": [
+        "Programme",
+        "برنامج"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    },
+    {
+      "id": "28",
+      "group": "other",
+      "title": [
+        "Political Parties and Elections",
+        "الأحزاب السياسية والانتخابات"
+      ],
+      "org": [
+        "Makken",
+        "منصة مكّن"
+      ],
+      "type": [
+        "Course",
+        "دورة"
+      ],
+      "url": "",
+      "alt": "",
+      "source": true
+    }
+  ]
+}

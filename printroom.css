@@ -256,3 +256,15 @@ dialog::backdrop{background:#08132dc2;backdrop-filter:blur(5px)}dialog[open]{ani
  .plotter{max-width:96%;margin:auto}
 }
 @media(max-width:420px){.values{gap:5%;font-size:.84rem}}
+.short,#lang{white-space:nowrap}
+@media(max-width:449px){
+ .bar{width:93%;gap:7px}
+ .short{padding-inline:9px}
+ .switch{gap:10px}
+ .bar .brand{font-size:.94rem;gap:5px}
+ .bar .brand img{width:30px}
+ #menu{width:34px;height:34px}
+ #lang{font-size:.8rem}
+}
+@media(max-width:374px){.bar .brand img{display:none}.switch{gap:7px}.short{padding-inline:8px}.bar .brand{font-size:.9rem}}
+@media(max-width:328px){.bar .brand{font-size:.84rem}.bar{width:95%}.switch{gap:5px}.short{font-size:.72rem}.actions{gap:7px}}

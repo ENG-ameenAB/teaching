@@ -18,18 +18,7 @@ function videoFromStart(raw){
  return /^[\w-]{11}$/.test(id)?'https://youtu.be/'+id+'?t=0':raw
  }catch{return raw}
 }
-function teachingData(d,live){
+function teachingData(d){
  d.video=videoFromStart(d.video);
- if(d.segment==='07:12 – 10:00'&&d.video.includes('mWjt0kp4_e0'))d.segment='15:19';
- if(!d.paths&&live?.paths)d.paths=structuredClone(live.paths);
- for(const row of d.skills){row.short??=live?.skills?.find(item=>item.title[0]===row.title[0]&&item.body[0]===row.body[0])?.short||''}
- for(const row of d.records){
-  if(!Object.hasOwn(row,'family')&&live){
-   const item=live.records.find(r=>r.id===row.id);
-   if(item?.family)for(const key of ['family','focus','example','cvGroup','cvLabel','cvNote'])row[key]=structuredClone(item[key])
-  }
-  row.cvGroup??='';row.cvLabel??='';row.cvNote??='';
-  row.family??='';row.focus??=['',''];row.example??=['',''];
- }
  return d
 }

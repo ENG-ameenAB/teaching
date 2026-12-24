@@ -2,7 +2,6 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const root=$('#portfolio'),sheet=$('#sheet');
 let ar=false,D,stopMotion,unfold=null,notice;
-let preview=location.search==='?preview'&&parent!==window;
 const tr=(en,a)=>ar?a:en, val=x=>Array.isArray(x)?(x[+ar]||x[0]):x;
 const esc=x=>String(x??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k])),t=x=>esc(val(x));
 const icons={play:'M7 4v16l13-8z',pause:'M8 5v14M16 5v14',arr:'M4 12h16m-7-7 7 7-7 7',up:'M5 19 19 5H7M19 5v12',prev:'M20 12H4m7-7-7 7 7 7',down:'M12 4v15M5 12l7 7 7-7',menu:'M3 7h18M3 17h18',x:'M5 5l14 14M5 19 19 5',mail:'M2 5h20v14H2ZM3 6l9 7 9-7',doc:'M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6',tel:'M4 3h4l2 5-2 2q1 4 6 6l2-2 5 2v4q-1 3-8 0Q3 15 2 6q0-3 2-3Z',download:'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',link:'M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-3 3M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l3-3',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',list:'M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1',plus:'M12 3v18M3 12h18',pin:'M19 10q0 5-7 12-7-7-7-12a7 7 0 1 1 14 0ZM14 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0',check:'m4 13 5 5L20 6',print:'M6 8V3h12v5M6 17H2V8h20v9h-4M6 13h12v8H6z'};
@@ -18,7 +17,7 @@ const groupNames={practice:['Teaching','التدريس'],math:['Mathematics','ا
 const logo=()=>'<a class="brand" href="#home"><img src="assets/book.svg" alt="" width="46" height="40">'+t(D.name)+'</a>';
 const link=(url,s,k='up')=>'<a class="textlink" '+out(url)+'>'+s+icon(k)+'</a>';
 const btn=(id,cls,k,s)=>'<button id="'+id+'" class="'+cls+'">'+icon(k)+s+'</button>';
-const portrait=()=>D.portrait==='assets/ameen.png'?D.portrait:safe(D.portrait)||'assets/ameen.png';
+const portrait=()=>/^data:image\/(?:png|jpeg|webp);base64,[a-zA-Z0-9+/=]+$/.test(D.portrait)||D.portrait==='assets/ameen.png'?D.portrait:safe(D.portrait)||'assets/ameen.png';
 const number=n=>String(n).padStart(2,'0');
 // Retain the reader's place if the translated headings or typefaces reflow.
 function readingPosition(){
@@ -88,7 +87,7 @@ function render(place=null){
  <section id="about" class="wrap section about"><div class="photo"><a href="${portrait()}" target="_blank" rel="noopener"><img src="${portrait()}" width="848" height="1264" alt="${t(D.name)}" loading="lazy"></a>
  <div class="autograph">${t(D.name)}</div></div>
  <div>${chip('04','About me','نبذة عنّي')}<h2>${tr('From a graph to <em>a reason.</em>','من الرسم إلى <em>البرهان.</em>')}</h2>
- <p>${t(D.summary)}</p><div class="levels">${D.a.map((a,i)=>'<div><b>'+t(a)+'</b><p>'+tr(i?'Test a conjecture, justify each step and look for a counterexample.':'Start with a pattern or picture. Ask the student to describe what changes.',i?'نختبر تخمينًا ونبرّر كل خطوة ونبحث عن مثال مضاد.':'نبدأ بنمط أو صورة، ثم يصف الطالب ما تغيّر بكلماته.')+'</p></div>').join('')}</div>
+ <p>${t(D.summary)}</p><div class="levels">${D.a.map((a,i)=>'<div><b>'+t(a)+'</b><p>'+(D.stageNotes?.[i]?t(D.stageNotes[i]):tr(i?'Test a conjecture, justify each step and look for a counterexample.':'Start with a pattern or picture. Ask the student to describe what changes.',i?'نختبر تخمينًا ونبرّر كل خطوة ونبحث عن مثال مضاد.':'نبدأ بنمط أو صورة، ثم يصف الطالب ما تغيّر بكلماته.'))+'</p></div>').join('')}</div>
  <a class="textlink" href="#contact">${icon('pin')}${t(D.place)}</a>
  </div>
  <div class="foundation"><div><h3>${tr('Education','المؤهلات العلمية')}</h3>${D.degrees.map(r=>'<div class="degree"><small>'+t(r.time)+'</small><h4>'+t(r.title)+'</h4><p>'+t(r.org)+'</p></div>').join('')}
@@ -116,11 +115,11 @@ function render(place=null){
  if(unfold)unfold.disconnect();
  unfold=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){unfold.unobserve(e.target);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)e.target.animate([{transform:'translateY(16px)',opacity:.24},{transform:'translateY(0)',opacity:1}],{duration:450,easing:'ease-out'})}}});
  for(const e of $$('.timeline article,.foundation,.about>div+div,.archiveTop'))unfold.observe(e);
- $('#lang').onclick=()=>{const pos=readingPosition();ar=!ar;if(!preview)try{localStorage.setItem('learning.lang',ar?'ar':'en')}catch{}render(pos);$('#lang').focus({preventScroll:true})};
+ $('#lang').onclick=()=>{const pos=readingPosition();ar=!ar;try{localStorage.setItem('learning.lang',ar?'ar':'en')}catch{}render(pos);$('#lang').focus({preventScroll:true})};
  document.onkeydown=e=>{if(e.key==='Escape')nav(false);if(!sheet.open||!sheet.classList.contains('credential'))return;if(['ArrowRight','ArrowLeft'].includes(e.key)){let plus=e.key==='ArrowRight'?!ar:ar;$(plus?'#forth':'#back').click()}};
  document.onclick=e=>{if(!e.target.closest('header'))nav(false)};
  $$('[data-save]').forEach(b=>b.onclick=()=>saveCV(b.dataset.save,b));
- if(place)preserveReading(place);else if(!preview)route(true)
+ if(place)preserveReading(place);else route(true)
 }
 function graph(){
  const types=[['Even','زوجي'],['Odd','فردي'],['Neither','لا هذا ولا ذاك']];
@@ -128,7 +127,7 @@ function graph(){
  el('#blackboard',`<div class="equations" dir="ltr">${examples.map(([name],j)=>'<button data-eq="'+j+'">'+name+'</button>').join('')}</div>
  <svg id="graph" dir="ltr" viewBox="0 0 460 239" role="img" aria-label="${tr('Graph comparing opposite inputs','رسم يقارن قيمتين متقابلتين')}"></svg>
  <div class="values" dir="ltr"></div><div class="slider" dir="ltr"><span>0</span><input aria-label="x" type="range" id="x" min="0" max="2" value="1.5" step=".1"><span>2</span></div>
- <div class="question">${tr('Move x. Which symmetry holds for every x?','حرّك x. أي تماثل يتحقق لكل قيمة من x؟')}</div>
+ <div class="question">${D.graphPrompt?t(D.graphPrompt):tr('Move x. Which symmetry holds for every x?','حرّك x. أي تماثل يتحقق لكل قيمة من x؟')}</div>
  <div class="guesses">${types.map((v,j)=>'<button data-choice="'+j+'">'+t(v)+'</button>').join('')}</div>
  <div id="answer" aria-live="polite"></div>`);
  let which=2;
@@ -258,12 +257,12 @@ function film(){
  popup('video',t(D.lesson),v+'<p dir="ltr">'+esc(D.segment)+'</p>'+link(D.video,tr('Watch on YouTube','المشاهدة على يوتيوب')))
 }
 function ticket(){
- const questions=ar?['احسب قيمة كل اقتران عند ١ وعند −١. ما الذي تلاحظه؟','حدّد التماثل بالتعويض عن x بالقيمة السالبة المقابلة. هل تكفي تجربة عدد واحد لإثبات التماثل؟','أعطِ مثالًا يبيّن أن ظهور أسّ زوجي لا يكفي وحده ليكون الاقتران زوجيًّا.']:['Evaluate each function at 1 and −1. What do you notice?','Classify each function by substituting −x. Can one pair of inputs prove symmetry?','Give an example showing why an even power alone does not guarantee an even function.'];
+ const questions=D.worksheet?D.worksheet.map(t):ar?['احسب قيمة كل اقتران عند ١ وعند −١. ما الذي تلاحظه؟','حدّد التماثل بالتعويض عن x بالقيمة السالبة المقابلة. هل تكفي تجربة عدد واحد لإثبات التماثل؟','أعطِ مثالًا يبيّن أن ظهور أسّ زوجي لا يكفي وحده ليكون الاقتران زوجيًّا.']:['Evaluate each function at 1 and −1. What do you notice?','Classify each function by substituting −x. Can one pair of inputs prove symmetry?','Give an example showing why an even power alone does not guarantee an even function.'];
  popup('ticket',tr('Exit ticket','بطاقة خروج'),`<div class="worksheet"><small>${t(D.name)} · ${tr('Functions','الاقترانات')}</small><h3>${t(D.lesson)}</h3>
  <p dir="ltr">A(x) = 1 + x² &nbsp; &nbsp; B(x) = x³ &nbsp; &nbsp; C(x) = x² + x</p>
  <ol>${questions.map(q=>'<li>'+q+'</li>').join('')}</ol>
  <details><summary>${tr('Answer key','نموذج الإجابة')}${icon('plus')}</summary><p dir="ltr">A(1) = A(−1) = 2 &nbsp; · &nbsp; A(−x) = A(x)<br>B(1) = 1, B(−1) = −1 &nbsp; · &nbsp; B(−x) = −B(x)<br>C(1) = 2, C(−1) = 0 &nbsp; · &nbsp; C(−x) = x² − x</p>
- <p>${tr('A is even and B is odd for every real input. C is neither. One mismatch disproves a claim, but one match cannot establish it for every x.','الأول زوجي والثاني فردي لكل مدخل حقيقي. الثالث ليس زوجيًا ولا فرديًا. تكفي حالة مخالفة لنقض العبارة، لكن لا تكفي حالة واحدة لإثباتها.')}</p></details>
+ <p>${D.keyText?t(D.keyText):tr('A is even and B is odd for every real input. C is neither. One mismatch disproves a claim, but one match cannot establish it for every x.','الأول زوجي والثاني فردي لكل مدخل حقيقي. الثالث ليس زوجيًا ولا فرديًا. تكفي حالة مخالفة لنقض العبارة، لكن لا تكفي حالة واحدة لإثباتها.')}</p></details>
  </div><div class="actions">${btn('print','button blue','print',tr('Print worksheet','طباعة الورقة'))}${btn('withKey','button paper','print',tr('Print with answers','طباعة مع الحلّ'))}</div>`);
  function print(key){sheet.querySelector('details').open=key;window.print()}
  $('#print').onclick=()=>print(false);$('#withKey').onclick=()=>print(true)
@@ -290,28 +289,6 @@ async function showCV(){
  }catch{if($('#resume'))el('#resume','<a href="'+mail()+'">Request a copy by email</a>')}
 }
 function start(data){D=teachingData(data);cards.clear();render()}
-function showEdit(ev){
- if(ev.origin!==location.origin||ev.source!==parent||!ev.data?.teaching)return;
- const {section,index,teaching}=ev.data;ar=!!ev.data.ar;
- if(sheet.open)shut();
- category='all';keyQ='';limit=section==='records'?Math.max(index+1,6):6;
- if(section==='records')limit=teaching.records.length;
- start(teaching);
- if(section==='records'&&isMethod(D.records[index]))showTopic(D.records[index].family);
- const sel=({profile:'.intro',bio:'#about',sample:'#lesson',a:'.levels',work:'.timeline article',degrees:'.degree',skills:'.foundation details',records:'.record',paths:'.careerLinks a'})[section];
- const node=section==='records'?$$('[data-piece],[data-record]').find(n=>(n.dataset.piece||n.dataset.record)===D.records[index]?.id):$$(sel||'.intro')[index]||$(sel||'.intro');
- if(node){
-  if(section==='skills')node.open=true;
-  node.scrollIntoView({block:section==='profile'||section==='sample'?'start':'center',behavior:'instant'});
-  if(section!=='profile'&&section!=='sample')node.classList.add('selectedPreview');
- }
-}
 window.addEventListener('hashchange',()=>{if(D)route()});
-if(preview){
- window.addEventListener('message',showEdit);
- parent.postMessage({ready:true},location.origin)
-}else{
- try{ar=localStorage.getItem('learning.lang')==='ar'}catch{}
+try{ar=localStorage.getItem('learning.lang')==='ar'}catch{}
  readTeaching().then(start).catch(()=>{root.innerHTML='<div class="loading"><p>Ameen Ababneh</p><button class="button blue">Reload · إعادة المحاولة</button></div>';$('.loading button').onclick=()=>location.reload()})
-}
-

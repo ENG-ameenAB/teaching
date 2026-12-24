@@ -20,11 +20,41 @@ const link=(url,s,k='up')=>'<a class="textlink" '+out(url)+'>'+s+icon(k)+'</a>';
 const btn=(id,cls,k,s)=>'<button id="'+id+'" class="'+cls+'">'+icon(k)+s+'</button>';
 const portrait=()=>D.portrait==='assets/ameen.png'?D.portrait:safe(D.portrait)||'assets/ameen.png';
 const number=n=>String(n).padStart(2,'0');
-function render(){
+// Retain the reader's place if the translated headings or typefaces reflow.
+function readingPosition(){
+ const line=$('header').getBoundingClientRect().bottom+22;
+ const blocks=$$('main>section, .timeline article, .print, .foundation, .record');
+ let index=blocks.findLastIndex(el=>el.getBoundingClientRect().top<=line&&el.getBoundingClientRect().bottom>line);
+ if(index<0)return null;
+ const rect=blocks[index].getBoundingClientRect();
+ return {index,offset:rect.top,frac:(line-rect.top)/rect.height,line}
+}
+function preserveReading(pos){
+ const node=$$('main>section, .timeline article, .print, .foundation, .record')[pos.index];
+ if(!node)return;
+ const adjust=()=>{
+  const rect=node.getBoundingClientRect();
+  const target=pos.offset>=-15?pos.offset:pos.line-pos.frac*rect.height;
+  window.scrollBy({top:rect.top-target,behavior:'instant'})
+ };
+ adjust();afterFonts(node,adjust)
+}
+function afterFonts(node,adjust){
+ const offset=window.scrollY,hash=location.hash;
+ document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  if(node.isConnected&&hash===location.hash&&Math.abs(window.scrollY-offset)<10)adjust()
+ }))
+}
+function jumpTo(node){
+ if(!node)return;
+ const align=()=>node.scrollIntoView({behavior:'instant'});
+ align();afterFonts(node,align)
+}
+function render(place=null){
  if(stopMotion)stopMotion();
  const L=ar?'ar':'en';document.documentElement.lang=L;document.documentElement.dir=ar?'rtl':'ltr';
  document.title=val(D.name)+' · '+val(D.role);
- const navs=[['lesson','Lesson','الدرس'],['practice','Experience','الخبرات'],['methods','Teaching methods','أساليب التدريس'],['about','About','نبذة'],['archive','Certificates','الشهادات'],['contact','Contact','التواصل']];
+ const navs=[['lesson','Lesson','الدرس'],['practice','Experience','الخبرات'],['methods','Teaching methods','أساليب التدريس'],['about','About','نبذة'],['archive','Certificates','الشهادات'],['contact','Contact','التواصل']].filter(([id])=>id!=='methods'||D.records.some(isMethod));
  root.innerHTML=`
  <a href="#main" class="skip">${tr('Skip to content','انتقل إلى المحتوى')}</a>
  <header><div class="wrap bar">${logo()}<nav id="nav">${navs.map(([id,en,a])=>'<a href="#'+id+'">'+tr(en,a)+'</a>').join('')}</nav>
@@ -86,11 +116,11 @@ function render(){
  if(unfold)unfold.disconnect();
  unfold=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){unfold.unobserve(e.target);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)e.target.animate([{transform:'translateY(16px)',opacity:.24},{transform:'translateY(0)',opacity:1}],{duration:450,easing:'ease-out'})}}});
  for(const e of $$('.timeline article,.foundation,.about>div+div,.archiveTop'))unfold.observe(e);
- $('#lang').onclick=()=>{ar=!ar;if(!preview)try{localStorage.setItem('learning.lang',ar?'ar':'en')}catch{}render();$('#lang').focus({preventScroll:true})};
+ $('#lang').onclick=()=>{const pos=readingPosition();ar=!ar;if(!preview)try{localStorage.setItem('learning.lang',ar?'ar':'en')}catch{}render(pos);$('#lang').focus({preventScroll:true})};
  document.onkeydown=e=>{if(e.key==='Escape')nav(false);if(!sheet.open||!sheet.classList.contains('credential'))return;if(['ArrowRight','ArrowLeft'].includes(e.key)){let plus=e.key==='ArrowRight'?!ar:ar;$(plus?'#forth':'#back').click()}};
  document.onclick=e=>{if(!e.target.closest('header'))nav(false)};
  $$('[data-save]').forEach(b=>b.onclick=()=>saveCV(b.dataset.save,b));
- if(!preview)route(true)
+ if(place)preserveReading(place);else if(!preview)route(true)
 }
 function graph(){
  const types=[['Even','زوجي'],['Odd','فردي'],['Neither','لا هذا ولا ذاك']];
@@ -181,15 +211,20 @@ function popup(type,title,inner){
 }
 function shut(){
  if(!sheet.open)return;
+ const activeId=sheet.classList.contains('methodDialog')&&location.hash.startsWith('#record-')&&fromGallery?location.hash.slice(8):'';
  if(sheet.matches('.credential,.resume')&&/^(#cv|#record-)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+(sheet.classList.contains('credential')?(fromGallery?'#methods':'#archive'):''));
- sheet.close();if($('#toast'))document.body.append($('#toast'));sheet.replaceChildren()
+ sheet.close();if($('#toast'))document.body.append($('#toast'));sheet.replaceChildren();
+ if(activeId){
+  const card=$$('[data-piece]').find(a=>a.dataset.piece===activeId);
+  if(card){card.querySelector('a').focus({preventScroll:true});card.scrollIntoView({block:'nearest',behavior:'instant'})}
+ }
 }
 function route(start=false){
  const hash=location.hash;
  if(hash==='#cv')showCV();
  else if(/^#record-/.test(hash)){
- let item=D.records.find(x=>x.id===hash.slice(8));if(item){if(start){fromGallery=isMethod(item);if(fromGallery)showTopic(item.family);$(fromGallery?'#methods':'#archive').scrollIntoView({behavior:'instant'})}record(item)}
- }else{if(sheet.open)shut();if(start&&/^#[a-z]+$/.test(hash))document.getElementById(hash.slice(1))?.scrollIntoView({behavior:'instant'})}
+ let item=D.records.find(x=>x.id===hash.slice(8));if(item){if(start){fromGallery=isMethod(item);if(fromGallery)showTopic(item.family);jumpTo($(fromGallery?'#methods':'#archive'))}record(item)}
+ }else{if(sheet.open)shut();if(start&&/^#[a-z]+$/.test(hash))jumpTo(document.getElementById(hash.slice(1)))}
 }
 async function share(url){
  try{await navigator.clipboard.writeText(url);msg(tr('Link copied','نُسخ الرابط'))}catch{window.prompt(tr('Copy link','نسخ الرابط'),url)}

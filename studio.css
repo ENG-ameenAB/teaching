@@ -19,7 +19,7 @@ nav [href="#methods"]{color:var(--blue)}
 #practice .timeline h3{font-size:clamp(24px,2.25vw,35px);text-wrap:balance}
 #practice .timeline h3:lang(ar){font-size:clamp(21px,1.75vw,28px)}
 .pathsJump{font-size:.9rem;margin-top:12px}.jobPrint{display:flex;align-items:center;justify-content:center;overflow:hidden}
-.jobPrint svg{width:125%;max-width:275px;fill-rule:evenodd}
+.jobPrint svg{width:110%;max-width:275px;fill-rule:evenodd}
 #methods{background-color:#e7edfb;background-image:linear-gradient(90deg,#2845750a 1px,transparent 1px),linear-gradient(#2845750a 1px,transparent 1px);background-size:30px 30px;border-block:1px solid #cbd4ed}
 #methods .section{padding-block:clamp(46px,4.1vw,78px)}
 .methodHead,.folioEnd,.tally,.topics button,.tryIt,.original,.careerLinks span{display:flex;align-items:center}
@@ -109,7 +109,7 @@ nav [href="#methods"]{color:var(--blue)}
 @media(max-width:610px){
  #practice .timeline{grid-template-columns:1fr;gap:17px;margin-top:24px}
  #practice .placement{grid-template-columns:minmax(0,1fr) 28%;gap:12px}
- .jobPrint{display:flex}.jobPrint svg{width:143%}
+ .jobPrint{display:flex}.jobPrint svg{width:123%}.jobPrint .glints{display:none}
  #practice article{padding:19px}#practice .timeline h3{font-size:22px}
  #practice .timeline h3:lang(ar){font-size:19px}
  #practice .timeline ul{padding-top:14px}#practice .training ul{padding:0}
@@ -127,3 +127,17 @@ nav [href="#methods"]{color:var(--blue)}
 @media(max-width:370px){.topics i,.jobPrint{display:none}#practice .placement{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.print:is(:hover,:focus-within),.careerLinks a:hover{transform:none}}
 
+
+@media(min-width:611px){
+ @supports (grid-template-rows:subgrid){
+  #practice .timeline .placement{grid-row:span 2;grid-template-rows:subgrid;align-items:start}
+  #practice .timeline .jobPrint{align-self:center}
+ }
+}
+@media(max-width:610px){
+ .topics button{min-height:46px}
+ .methodDialog .cap h2{font-size:1.02rem}
+}
+#resume .Details{line-height:1.68}
+#resume .Details b{margin-inline-end:7px}
+#methods :is(.printLink,.original):focus-visible{outline-offset:-4px}

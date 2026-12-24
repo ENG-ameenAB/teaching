@@ -59,7 +59,7 @@ function openMethod(r){
  const i=set.indexOf(r),file=/^https:\/\/drive\.google\.com\/file\/d\/([\w-]{12,})\//.exec(r.url)?.[1];
  const nav=delta=>{const next=set[(i+delta+set.length)%set.length];history.replaceState(null,'','#record-'+next.id);record(next);$(delta>0?'#forth':'#back').focus({preventScroll:true})};
  if(fromGallery&&r.family!==topic)showTopic(r.family);
- popup('credential methodDialog',t(themes[r.family])+' · '+number(i+1)+' / '+number(set.length),`<div class="openPrint" data-theme="${esc(r.family)}">
+ popup('credential methodDialog',t(themes[r.family])+' · <bdi dir="ltr">'+number(i+1)+' / '+number(set.length)+'</bdi>',`<div class="openPrint" data-theme="${esc(r.family)}">
  <div class="cover">${plate(r.id)}</div>
  <div><small>${t(r.type)} · ${t(r.org)}</small><h3>${t(r.title)}</h3><p>${t(r.focus)}</p></div></div>
  <div class="activity"><h4>${tr('A classroom idea','فكرة مقترحة للصفّ')}</h4><p>${t(r.example)}</p>

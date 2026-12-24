@@ -24,7 +24,7 @@ function render(){
  if(stopMotion)stopMotion();
  const L=ar?'ar':'en';document.documentElement.lang=L;document.documentElement.dir=ar?'rtl':'ltr';
  document.title=val(D.name)+' · '+val(D.role);
- const navs=[['lesson','Lesson','الدرس'],['about','About','نبذة'],['practice','Experience','الخبرات'],['archive','Certificates','الشهادات'],['contact','Contact','التواصل']];
+ const navs=[['lesson','Lesson','الدرس'],['practice','Experience','الخبرات'],['methods','Teaching methods','أساليب التدريس'],['about','About','نبذة'],['archive','Certificates','الشهادات'],['contact','Contact','التواصل']];
  root.innerHTML=`
  <a href="#main" class="skip">${tr('Skip to content','انتقل إلى المحتوى')}</a>
  <header><div class="wrap bar">${logo()}<nav id="nav">${navs.map(([id,en,a])=>'<a href="#'+id+'">'+tr(en,a)+'</a>').join('')}</nav>
@@ -35,6 +35,7 @@ function render(){
  <h1>${t(D.name).split(' ').slice(0,1)} <em>${t(D.name).split(' ').slice(1).join(' ')}<span>.</span></em></h1>
  <h2>${t(D.role)}</h2>
  <p>${t(D.intro)}</p><div class="actions"><a href="#lesson" class="button blue">${icon('play')}${tr('Explore the lesson','استكشف الدرس')}</a><button class="button paper" data-save="pdf">${icon('download')}${tr('Download CV','تنزيل السيرة')}</button></div>
+ ${D.records.some(isMethod)?`<a class="textlink goMethods" href="#methods">${icon('doc')}${tr('Teaching certificates','شهادات أساليب التدريس')}${icon('down')}</a>`:''}
  </div>
  <figure id="surface"><div class="plotter" dir="ltr"><canvas tabindex="0" width="620" height="510"></canvas>
  <span class="formula" dir="ltr"></span>
@@ -49,32 +50,35 @@ function render(){
  <button class="textlink" id="exitTicket">${icon('print')}${tr('Student worksheet & answer key','ورقة الطالب ونموذج الإجابة')}</button>
  </div><div id="blackboard"></div>
  </div></section>
+ <section id="practice"><div class="wrap section">
+ ${chip('02','Experience','الخبرات')}<h2>${tr('Teaching <em>& training.</em>','التدريس <em>والتدريب.</em>')}</h2>
+ <div class="timeline">${experience()}</div>
+ </div></section>
+ ${showcase()}
  <section id="about" class="wrap section about"><div class="photo"><a href="${portrait()}" target="_blank" rel="noopener"><img src="${portrait()}" width="848" height="1264" alt="${t(D.name)}" loading="lazy"></a>
  <div class="autograph">${t(D.name)}</div></div>
- <div>${chip('02','About me','نبذة عنّي')}<h2>${tr('From a graph to <em>a reason.</em>','من الرسم إلى <em>البرهان.</em>')}</h2>
+ <div>${chip('04','About me','نبذة عنّي')}<h2>${tr('From a graph to <em>a reason.</em>','من الرسم إلى <em>البرهان.</em>')}</h2>
  <p>${t(D.summary)}</p><div class="levels">${D.a.map((a,i)=>'<div><b>'+t(a)+'</b><p>'+tr(i?'Test a conjecture, justify each step and look for a counterexample.':'Start with a pattern or picture. Ask the student to describe what changes.',i?'نختبر تخمينًا ونبرّر كل خطوة ونبحث عن مثال مضاد.':'نبدأ بنمط أو صورة، ثم يصف الطالب ما تغيّر بكلماته.')+'</p></div>').join('')}</div>
  <a class="textlink" href="#contact">${icon('pin')}${t(D.place)}</a>
- </div></section>
- <section id="practice"><div class="wrap section">
- ${chip('03','Experience','الخبرات')}<h2>${tr('Teaching <em>& training.</em>','التدريس <em>والتدريب.</em>')}</h2>
- <div class="timeline">${D.work.map((r,i)=>`<article><div class="tagtime"><i>${number(i+1)}</i>${t(r.time)}</div><div><h3>${t(r.title)}</h3><p>${t(r.org)}</p></div><ul>${t(r.points).split('\n').filter(Boolean).map(p=>'<li>'+p+'</li>').join('')}</ul></article>`).join('')}</div>
+ </div>
  <div class="foundation"><div><h3>${tr('Education','المؤهلات العلمية')}</h3>${D.degrees.map(r=>'<div class="degree"><small>'+t(r.time)+'</small><h4>'+t(r.title)+'</h4><p>'+t(r.org)+'</p></div>').join('')}
  <a class="textlink" href="${mail()}?subject=Academic%20documents">${tr('Request academic documents','طلب المصدّقات الجامعية')}${icon('mail')}</a></div>
  <div><h3>${tr('Skills & languages','المهارات واللغات')}</h3>${D.skills.map((r,i)=>'<details '+(!i?'open':'')+'><summary>'+t(r.title)+icon('plus')+'</summary><p>'+t(r.body)+'</p></details>').join('')}</div></div>
- </div></section>
+ </section>
  <section id="archive"><div class="wrap section">
- ${chip('04','Professional development','التطوير المهني')}<div class="archiveTop"><h2>${tr('The <em>collection.</em>','سجلّ <em>الشهادات.</em>')}</h2>
+ ${chip('05','Professional development','التطوير المهني')}<div class="archiveTop"><h2>${tr('Certificate <em>index.</em>','سجلّ <em>الشهادات.</em>')}</h2>
  <label class="search">${icon('search')}<input type="search" id="find" aria-label="${tr('Find a record','ابحث عن شهادة')}" placeholder="${tr('Search by title or issuer','ابحث بالاسم أو الجهة')}"></label></div>
  <div class="archiveInfo">${tr('Certificates, workshops and participation records. Select a card to see its details and available documents.','شهادات وورشات وسجلّات مشاركة. اختر بطاقة للاطّلاع على التفاصيل والوثائق المتاحة.')}</div>
  <div class="browse"><div class="categories">${Object.entries({all:['All','الكل'],...groupNames}).map(([k,v])=>'<button data-group="'+k+'">'+t(v)+'</button>').join('')}</div><div class="viewmode">${ctrl('grid','grid',tr('Cards','بطاقات'))}${ctrl('list','list',tr('List','قائمة'))}</div></div>
  <p id="count" aria-live="polite"></p>
  <div id="shelf"></div><div class="more"><button id="more" class="button paper"></button></div>
  </div></section>
- <section id="contact"><div class="wrap section"><div>${chip('05','Contact','تواصل معي')}<h2>${tr('Let’s talk <em>teaching.</em>','لنتحدّث عن <em>التعليم.</em>')}</h2><p>${t(D.full)} · ${t(D.place)}</p>
+ ${otherPath()}
+ <section id="contact"><div class="wrap section"><div>${chip('07','Contact','تواصل معي')}<h2>${tr('Let’s talk <em>teaching.</em>','لنتحدّث عن <em>التعليم.</em>')}</h2><p>${t(D.full)} · ${t(D.place)}</p>
  <div class="actions"><a class="button light" href="#cv">${icon('doc')}${tr('View CV','عرض السيرة')}</a><button class="button line" data-save="pdf">${icon('download')}${tr('Download CV','تنزيل السيرة')}</button></div></div>
  <div class="addresses"><a href="${mail()}">${icon('mail')}<bdi>${esc(D.email)}</bdi>${icon('up')}</a><a href="${phone()}">${icon('tel')}<bdi dir="ltr">${esc(D.phone)}</bdi>${icon('up')}</a><a ${out(D.linkedin)}><b class="in">in</b> LinkedIn${icon('up')}</a></div></div>
  <footer class="wrap">${logo()}<a href="#home">${tr('Back to top','العودة للأعلى')}${icon('down')}</a></footer></section></main>`;
- stopMotion=sculpture($('#surface'),ar); graph();archive();
+ stopMotion=sculpture($('#surface'),ar); graph();archive();initMethods();
  $('#film').onclick=$('#watch').onclick=film;$('#exitTicket').onclick=ticket;
  const menu=$('#menu');function nav(open){$('#nav').classList.toggle('visible',open);menu.setAttribute('aria-expanded',open);menu.innerHTML=icon(open?'x':'menu')}
  nav(false);menu.onclick=()=>nav(menu.getAttribute('aria-expanded')!=='true');
@@ -145,7 +149,8 @@ function archive(){
  $('#find').value=keyQ;
  function display(){
  const query=fold(keyQ).trim();
- results=D.records.filter(r=>(category==='all'||r.group===category)&&fold([...r.title,...r.org,...r.type,...groupNames[r.group]].join(' ')).includes(query));
+ results=D.records.filter(r=>(category==='all'||r.group===category||category==='practice'&&isMethod(r))&&fold([...r.title,...r.org,...r.type,...groupNames[r.group],...(r.focus||[]),...(r.example||[])].join(' ')).includes(query));
+ if(category==='all'&&!query)results.sort((a,b)=>Number(isMethod(a))-Number(isMethod(b)));
  $$('[data-group]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===category));
  $('#grid').setAttribute('aria-pressed',!listMode);$('#list').setAttribute('aria-pressed',listMode);
  $('#shelf').className=listMode?'compact':'collection';
@@ -153,8 +158,8 @@ function archive(){
  el('#count',tr('Showing '+list.length+' of '+results.length+' records','عرض '+list.length+' من '+results.length+' سجلًا'));
  const more=$('#more');more.hidden=list.length===results.length;more.textContent=tr('Show more','عرض المزيد')+'  ('+(results.length-list.length)+')';
  el('#shelf',list.map(r=>{
- let idx=D.records.indexOf(r);if(!listMode&&!cards.has(r.id))cards.set(r.id,printArt(r));
- return `<a href="#record-${esc(r.id)}" class="record ${esc(r.group)}">${badge(r,idx)}
+ let idx=D.records.indexOf(r);if(!listMode&&!cards.has(r.id))cards.set(r.id,isMethod(r)?plate(r.id):printArt(r));
+ return `<a href="#record-${esc(r.id)}" data-record="${esc(r.id)}" class="record ${esc(r.group)}">${badge(r,idx)}
  <div class="recordIntro">${listMode?'':cards.get(r.id)}<div><h3>${t(r.title)}</h3><p>${t(r.org)}</p></div></div>
  <div class="bottom"><span>${t(r.type)}</span>${icon('up')}</div></a>`
  }).join('')||'<div class="empty">'+tr('No matches. Try another title or issuer.','لا توجد نتائج. جرّب اسمًا آخر أو جهة مختلفة.')+' <button id="clear" class="textlink">'+tr('Reset','إعادة ضبط')+'</button></div>');
@@ -176,20 +181,21 @@ function popup(type,title,inner){
 }
 function shut(){
  if(!sheet.open)return;
- if(sheet.matches('.credential,.resume')&&/^(#cv|#record-)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+(sheet.classList.contains('credential')?'#archive':''));
+ if(sheet.matches('.credential,.resume')&&/^(#cv|#record-)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+(sheet.classList.contains('credential')?(fromGallery?'#methods':'#archive'):''));
  sheet.close();if($('#toast'))document.body.append($('#toast'));sheet.replaceChildren()
 }
 function route(start=false){
  const hash=location.hash;
  if(hash==='#cv')showCV();
  else if(/^#record-/.test(hash)){
- let item=D.records.find(x=>x.id===hash.slice(8));if(item){if(start)$('#archive').scrollIntoView({behavior:'instant'});record(item)}
+ let item=D.records.find(x=>x.id===hash.slice(8));if(item){if(start){fromGallery=isMethod(item);if(fromGallery)showTopic(item.family);$(fromGallery?'#methods':'#archive').scrollIntoView({behavior:'instant'})}record(item)}
  }else{if(sheet.open)shut();if(start&&/^#[a-z]+$/.test(hash))document.getElementById(hash.slice(1))?.scrollIntoView({behavior:'instant'})}
 }
 async function share(url){
  try{await navigator.clipboard.writeText(url);msg(tr('Link copied','نُسخ الرابط'))}catch{window.prompt(tr('Copy link','نسخ الرابط'),url)}
 }
 function record(r){
+ if(isMethod(r))return openMethod(r);
  const set=results.includes(r)?results:D.records,i=set.indexOf(r),j=D.records.indexOf(r);
  const nav=(dir)=>{const next=set[(i+dir+set.length)%set.length];history.replaceState(null,'','#record-'+next.id);record(next);$(dir>0?'#forth':'#back').focus()};
  const documentId=url=>/^https:\/\/drive\.google\.com\/file\/d\/([\w-]{12,})\//.exec(url)?.[1];
@@ -212,7 +218,7 @@ function record(r){
  }
 }
 function film(){
- if(!safe(D.video))return msg(tr('Check the video link.','تحقّق من رابط الفيديو.'));const url=new URL(D.video),id=url.hostname==='youtu.be'?url.pathname.slice(1):url.searchParams.get('v'),start=parseInt(url.searchParams.get('t'))||0;
+ if(!safe(D.video))return msg(tr('Check the video link.','تحقّق من رابط الفيديو.'));const url=new URL(D.video),id=url.hostname==='youtu.be'?url.pathname.slice(1):url.searchParams.get('v'),start=0;
  const v=/^[\w-]{11}$/.test(id)?'<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?start='+start+'&rel=0" title="'+t(D.lesson)+'" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>':'';
  popup('video',t(D.lesson),v+'<p dir="ltr">'+esc(D.segment)+'</p>'+link(D.video,tr('Watch on YouTube','المشاهدة على يوتيوب')))
 }
@@ -229,7 +235,7 @@ function ticket(){
 }
 let engine;
 function loadEngine(){
- if(!engine)engine=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='cv.js';s.onload=()=>resolve(window.EduCV);s.onerror=()=>{engine=null;reject()};document.head.append(s)});
+ if(!engine)engine=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='cv.js?v=6';s.onload=()=>resolve(window.EduCV);s.onerror=()=>{engine=null;reject()};document.head.append(s)});
  return engine
 }
 async function saveCV(kind,b){
@@ -248,15 +254,17 @@ async function showCV(){
  if($('#resume'))el('#resume',rows.map(r=>'<div class="'+r.kind+'"><div>'+r.left.map(run).join('')+'</div>'+(r.right?'<div>'+run(r.right)+'</div>':'')+'</div>').join(''))
  }catch{if($('#resume'))el('#resume','<a href="'+mail()+'">Request a copy by email</a>')}
 }
-function start(data){D=data;cards.clear();render()}
+function start(data){D=teachingData(data);cards.clear();render()}
 function showEdit(ev){
  if(ev.origin!==location.origin||ev.source!==parent||!ev.data?.teaching)return;
  const {section,index,teaching}=ev.data;ar=!!ev.data.ar;
  if(sheet.open)shut();
  category='all';keyQ='';limit=section==='records'?Math.max(index+1,6):6;
+ if(section==='records')limit=teaching.records.length;
  start(teaching);
- const sel=({profile:'.intro',bio:'#about',sample:'#lesson',a:'.levels',work:'.timeline article',degrees:'.degree',skills:'.foundation details',records:'.record'})[section];
- const node=$$(sel||'.intro')[index]||$(sel||'.intro');
+ if(section==='records'&&isMethod(D.records[index]))showTopic(D.records[index].family);
+ const sel=({profile:'.intro',bio:'#about',sample:'#lesson',a:'.levels',work:'.timeline article',degrees:'.degree',skills:'.foundation details',records:'.record',paths:'.careerLinks a'})[section];
+ const node=section==='records'?$$('[data-piece],[data-record]').find(n=>(n.dataset.piece||n.dataset.record)===D.records[index]?.id):$$(sel||'.intro')[index]||$(sel||'.intro');
  if(node){
   if(section==='skills')node.open=true;
   node.scrollIntoView({block:section==='profile'||section==='sample'?'start':'center',behavior:'instant'});

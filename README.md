@@ -1,6 +1,6 @@
 # Ameen Ababneh
 
-[Portfolio](https://eng-ameenab.github.io/teaching/) · [Teaching demonstration](https://eng-ameenab.github.io/teaching/#lesson) · [Professional development](https://eng-ameenab.github.io/teaching/#archive)
+[Portfolio](https://eng-ameenab.github.io/teaching/) · [Teaching demonstration](https://eng-ameenab.github.io/teaching/#lesson) · [Teaching methods](https://eng-ameenab.github.io/teaching/#methods) · [Professional development](https://eng-ameenab.github.io/teaching/#archive)
 
 ## تحديث المحتوى
 
@@ -10,6 +10,10 @@
 4. بعد اكتمال [النشر](https://github.com/ENG-ameenAB/teaching/actions)، أعد تحميل الموقع.
 
 المسودة محفوظة في المتصفّح. نزّل نسخة احتياطية قبل تغيير الجهاز. لا يحتوي المحرّر على مفتاح دخول، ولا يملك زائر الموقع صلاحية نشر التعديلات.
+
+## أساليب التدريس
+
+من **الشهادات**، اختر اسم الدورة ثم مجال عرضها وأدخل وصف الدورة وفكرة صفية باللغتين. يظهر الأصل عند إضافة رابط متاح للجمهور. تحت **المسار الآخر** يمكنك تعديل الروابط المهنية. تبدأ روابط الفيديو من الصفر، ويتحقق المحرّر من طول السيرة قبل تصديرها.
 
 ## Maintenance
 

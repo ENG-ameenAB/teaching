@@ -4,15 +4,17 @@ const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const cfg={
  profile:['الاسم والتواصل','اكتب بيانات التواصل بدقة. استخدم رقمًا دوليًا. تبقى الصورة الأصلية دون أي فلاتر.',['name','full','role','place','phone','email','linkedin','portrait']],
  bio:['النبذة','تظهر المقدمة في بداية الموقع والملخص في قسم التعريف والسيرة.',['intro','summary']],
- sample:['الدرس والفيديو','أضف رابط YouTube مع توقيت البداية. الرسم والأسئلة مخصّصان لدرس التماثل.',['story','lesson','video','segment','videoNote']],
+ sample:['الدرس والفيديو','الصق رابط YouTube. يبدأ الفيديو من الثانية صفر تلقائيًا. الرسم والأسئلة مخصّصان لدرس التماثل.',['story','lesson','video','segment','videoNote']],
  a:['المراحل','اسم كل مرحلة في قسم التعريف.',['stage']],
  work:['الخبرات','كل خبرة مستقلة. اكتب كل مسؤولية في سطر جديد.',['title','org','time','points']],
  degrees:['التعليم','أضف المؤهّل والمؤسّسة والفترة. احتفظ بالمستندات الشخصية خارج الموقع.',['title','org','time']],
- skills:['المهارات واللغات','كل صف يمثل مجموعة واحدة.',['title','body']],
- records:['الشهادات','أضف بطاقة أو اختر واحدة لتعديلها. أدرج روابط وثائق مسموح بنشرها فقط. يمكنك ترك الروابط فارغة.',['group','title','org','type','url','alt']]
+ skills:['المهارات واللغات','استخدم صيغة مختصرة في السيرة أو اتركها فارغة لاعتماد النص الإنجليزي كاملًا.',['title','body','short']],
+ paths:['المسار الآخر','بطاقات مستقلة للمواقع المهنية في نهاية الملف.',['title','body','url']],
+ records:['الشهادات','اختر مجالًا لعرض الدورة ضمن أساليب التدريس واكتب الوصف والفكرة باللغتين. اختر الفهرس فقط لبقية الشهادات. لا تنشر وثائق خاصة.',['group','family','title','org','type','focus','example','url','alt','cvGroup','cvLabel','cvNote']]
 };
-const labels={name:'الاسم المختصر',full:'الاسم للسيرة',role:'المسمّى المهني',place:'مكان التواصل',phone:'الهاتف',email:'البريد الإلكتروني',linkedin:'رابط LinkedIn',portrait:'مسار الصورة الأصلية أو رابط مباشر للصورة',intro:'المقدمة',summary:'الملخص المهني',lesson:'عنوان الدرس',story:'شرح المثال',video:'رابط الدرس',videoNote:'وصف الفيديو',segment:'الفترة المقترحة',stage:'المرحلة',title:'العنوان',org:'الجهة',time:'المدة أو الفترة',points:'المهام والإنجازات',body:'التفاصيل',group:'التصنيف',type:'النوع أو الحالة',url:'رابط الوثيقة',alt:'رابط النسخة الثانية إن وُجدت'};
+const labels={short:'الصيغة المختصرة في السيرة · English',cvGroup:'اسم المجموعة في السيرة · English',cvLabel:'عنوان الدورة المختصر في السيرة · English',cvNote:'مثال قصير في السيرة، اختياري · English',name:'الاسم المختصر',full:'الاسم للسيرة',role:'المسمّى المهني',place:'مكان التواصل',phone:'الهاتف',email:'البريد الإلكتروني',linkedin:'رابط LinkedIn',portrait:'مسار الصورة الأصلية أو رابط مباشر للصورة',intro:'المقدمة',summary:'الملخص المهني',lesson:'عنوان الدرس',story:'شرح المثال',video:'رابط الدرس',videoNote:'وصف الفيديو',segment:'مدة الفيديو',family:'عرض الدورة',focus:'وصف الدورة',example:'فكرة صفّية مقترحة',stage:'المرحلة',title:'العنوان',org:'الجهة',time:'المدة أو الفترة',points:'المهام والإنجازات',body:'التفاصيل',group:'التصنيف',type:'النوع أو الحالة',url:'رابط الوثيقة',alt:'رابط النسخة الثانية إن وُجدت'};
 const groups={practice:'التدريس',math:'الرياضيات',digital:'التعلّم الرقمي',cyber:'الأمن السيبراني',other:'المجتمع'};
+const areas={'':'الفهرس فقط',access:'التمايز والدمج',maths:'الرياضيات والتصميم',feedback:'التقويم والمشاركة',digital:'التدريس الرقمي'};
 const key='teaching-notebook-v1', hist=[],redo=[],frame=$('iframe');
 let D,original,section='profile',index=0,arabic=false,debounce,flash,ready=false,docID,storedBase;
 const enc=d=>JSON.stringify(d);
@@ -36,7 +38,7 @@ const selected=()=>section==='a'?{stage:D.a[index]}:Array.isArray(D[section])?D[
 function field(k,value,i){
  const ar=i===1,both=i!==null,title=labels[k]+(both?(ar?' · عربي':' · English'):'');
  let attrs=' data-field="'+k+'" data-part="'+(both?i:'')+'" lang="'+(ar?'ar':'en')+'" dir="'+(ar?'rtl':'ltr')+'" maxlength="2600"';
- const rows=['intro','summary','story','videoNote','points','body'].includes(k)?(k==='points'||k==='summary'?5:3):0;
+ const rows=['intro','summary','story','videoNote','points','body','focus','example'].includes(k)?(k==='points'||k==='summary'?5:3):0;
  return '<label>'+title+(rows?'<textarea rows="'+rows+'"'+attrs+'>'+e(value)+'</textarea>':'<input'+attrs+' type="'+(k==='email'?'email':k==='phone'?'tel':'text')+'" value="'+e(value)+'">')+'</label>'
 }
 function render(){
@@ -54,12 +56,15 @@ function render(){
  if(r)for(const k of fields){
  const v=r[k];
  if(k==='group')form+='<label>التصنيف<select id="group">'+Object.entries(groups).map(([id,label])=>'<option value="'+id+'" '+(id===v?'selected':'')+'>'+label+'</option>').join('')+'</select></label>';
+ else if(k==='family')form+='<label>العرض في أساليب التدريس<select id="family">'+Object.entries(areas).map(([id,label])=>'<option value="'+id+'" '+(id===v?'selected':'')+'>'+label+'</option>').join('')+'</select></label>';
+ else if(['focus','example'].includes(k)&&!r.family)continue;
+ else if(k.startsWith('cv')&&(!r.family||r.org?.[0]!=='Queen Rania Teacher Academy'))continue;
  else form+='<div class="field">'+(Array.isArray(v)?v.map((x,j)=>field(k,x,j)).join(''):field(k,v,null))+'</div>'
  }
  $('#form').innerHTML=form;
  if($('#item'))$('#item').onchange=e=>{index=+e.target.value;render();preview()};
  if($('#add'))$('#add').onclick=()=>{
-  remember();const row={};for(const k of fields)row[k]=k==='group'?'practice':['url','alt'].includes(k)?'':['',''];
+  remember();const row={};for(const k of fields)row[k]=k==='group'?'practice':['url','alt','family','short','cvLabel','cvGroup','cvNote'].includes(k)?'':['',''];
   if(section==='records')row.id='r'+Date.now();index=arr.push(row)-1;render();changes();$('#form input')?.focus()
  };
  if($('#remove')){
@@ -67,8 +72,9 @@ function render(){
  function move(n){remember();arr.splice(index+n,0,arr.splice(index,1)[0]);index+=n;render();changes()}
  $('#up').onclick=()=>move(-1);$('#down').onclick=()=>move(1)
  }
+ if($('#family'))$('#family').onchange=ev=>{remember();r.family=ev.target.value;render();changes()};
  if($('#group'))$('#group').onchange=ev=>{remember();r.group=ev.target.value;changes()};
- $$('[data-field]').forEach(f=>{let saved=false;f.onblur=()=>saved=false;f.oninput=()=>{
+ $$('[data-field]').forEach(f=>{let saved=false;f.onblur=()=>{saved=false;if(f.dataset.field==='video'){r.video=f.value=videoFromStart(f.value);changes()}};f.oninput=()=>{
   if(!saved){remember();saved=true}else redo.length=0
   const k=f.dataset.field,part=f.dataset.part;if(part==='')r[k]=f.value;else r[k][part]=f.value;
   if(['url','alt'].includes(k))delete r.source;
@@ -80,12 +86,16 @@ function validUrl(u){try{let a=new URL(u);return a.protocol==='https:'&&!a.usern
 function validate(d){
  const text=a=>typeof a==='string'&&a.length<6000,pair=a=>Array.isArray(a)&&a.length===2&&a.every(text)&&a.every(x=>x.trim());
  for(const [s,[name,,fields]] of Object.entries(cfg)){
-  if(['work','degrees','a','skills','records'].includes(s)&&!Array.isArray(d[s]))return name;
+  if(['work','degrees','a','skills','records','paths'].includes(s)&&!Array.isArray(d[s]))return name;
   if(s==='a'&&(d.a.length!==2||!d.a.every(pair)))return name;
   const list=Array.isArray(d[s])?d[s]:[d];
   if(s!=='a')for(const [j,row] of list.entries())for(const k of fields){
    let v=row[k],ok=true;
    if(k==='group')ok=Object.hasOwn(groups,v);
+   else if(['short','cvLabel','cvNote','cvGroup'].includes(k))ok=text(v);
+   else if(k==='family')ok=text(v)&&Object.hasOwn(areas,v);
+   else if(k==='focus'||k==='example')ok=row.family?pair(v):Array.isArray(v)&&v.length===2&&v.every(text);
+   else if(s==='paths'&&k==='url')ok=text(v)&&validUrl(v);
    else if(['url','alt','video','linkedin','portrait'].includes(k))ok=text(v)&&((['alt','url'].includes(k)&&!v)||k==='portrait'&&v==='assets/ameen.png'||validUrl(v));
    else if(k==='phone')ok=text(v)&&/^\+?\d{6,15}$/.test(v.replace(/[ ().-]/g,''));
    else if(k==='email')ok=text(v)&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -99,7 +109,7 @@ function validate(d){
  return ''
 }
 function readyToExport(){
- const reason=validate(D);if(reason){note('راجع الحقول في '+reason);return false}return true
+ D.video=videoFromStart(D.video);const reason=validate(D);if(reason){note('راجع الحقول في '+reason);return false}return true
 }
 function save(content,name,mime){
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:mime}));a.download=name;a.href=url;
@@ -114,7 +124,7 @@ $('#import').onclick=()=>$('#input').click();$('#input').onchange=async ev=>{
  let f=ev.target.files[0];if(!f)return;ev.target.value='';
  try{
   if(f.size>2500000)throw Error();
-  const d=JSON.parse(await f.text());if(validate(d))throw Error();
+  const d=teachingData(JSON.parse(await f.text()),original);if(validate(d))throw Error();
   if(!confirm('استعادة النسخة في المحرّر؟ سيبقى الموقع العام كما هو.'))return;
   for(const r of d.records){if(r.source&&!r.url){const match=original.records.find(a=>a.id===r.id);if(match){r.url=match.url;r.alt=match.alt}}}
   remember();D=d;render();changes()
@@ -127,7 +137,7 @@ $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('#publish').onclick=async()=>{
  if(!readyToExport())return;
  try{
-  EduCV.run(D,'pdf')
+  if(EduCV.run(D,'pages').length>1){note('تجاوزت السيرة صفحة واحدة. اختصر النصوص قبل النشر.');return}EduCV.run(D,'pdf')
  }catch{note('صدّر السيرة أولًا وراجع الرموز غير المدعومة في الحقول الإنجليزية.');return}
  try{
  const latest=await readTeaching('../');
@@ -137,7 +147,8 @@ $('#publish').onclick=async()=>{
 };
 $('#exportCV').onclick=()=>{
  if(!readyToExport())return;
- $('#pdf').disabled=false;
+ $('#pdf').disabled=$('#word').disabled=false;
+ if(EduCV.run(D,'pages').length>1){note('تجاوزت السيرة صفحة واحدة. اختصر النصوص قبل التصدير.');return}
  try{EduCV.run(D,'pdf');$('#cvNote').textContent='ستصدّر المسودة الحالية. عدد صفحات PDF هو '+EduCV.run(D,'pages').length}
  catch{$('#pdf').disabled=true;$('#cvNote').textContent='بعض الأحرف لا يدعمها خط PDF. استخدم Word أو راجع النصوص الإنجليزية.'}
  $('#files').showModal()
@@ -147,7 +158,7 @@ for(const [k,ext,type] of [['pdf','pdf','application/pdf'],['word','docx','appli
 }
 async function init(){
  original=await readTeaching('../');storedBase=enc(original);D=JSON.parse(storedBase);
- try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.draft){D=saved.draft;storedBase=saved.base;
+ try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.draft){D=teachingData(saved.draft,original);storedBase=saved.base;
  if(enc(original)!==storedBase&&enc(D)!==enc(original))note('توجد نسخة منشورة أحدث. نزّل مسودتك قبل العودة للمنشور.')}}catch{}
  render();changes();preview()
 }

@@ -45,12 +45,12 @@
     "Even, odd, or neither?",
     "زوجي أم فردي أم لا هذا ولا ذاك؟"
   ],
-  "video": "https://youtu.be/mWjt0kp4_e0?t=432",
+  "video": "https://youtu.be/mWjt0kp4_e0?t=0",
   "videoNote": [
     "Compare graphs, substitute −x and test both definitions for f(x) = x² + x on a digital whiteboard.",
     "تابع المقارنة بين الرسمين ثم التعويض بـ ‎−x‎ واختبار كل تعريف على اللوح الرقمي."
   ],
-  "segment": "07:12 – 10:00",
+  "segment": "15:19",
   "work": [
     {
       "title": [
@@ -146,7 +146,8 @@
       "body": [
         "Differentiated instruction, inquiry, STEAM, classroom management, formative assessment and progress tracking",
         "التعليم المتمايز والاستقصاء ودمج STEAM وإدارة الصف والتقويم التكويني ومتابعة التقدّم"
-      ]
+      ],
+      "short": "Inquiry, formative assessment, progress tracking and STEAM"
     },
     {
       "title": [
@@ -166,7 +167,8 @@
       "body": [
         "TalentLMS, Nearpod, Quizizz, Kahoot!, PhET, Miro and AI-assisted lesson planning",
         "TalentLMS، Nearpod، Quizizz، Kahoot!، PhET، Miro وتخطيط الدروس بمساعدة الذكاء الاصطناعي"
-      ]
+      ],
+      "short": "TalentLMS, Nearpod, Quizizz, Kahoot!, PhET, Miro"
     },
     {
       "title": [
@@ -176,7 +178,8 @@
       "body": [
         "Python, C++, HTML/CSS, Git, GitHub, Linux, TCP/IP, DNS, subnetting and network traffic analysis",
         "بايثون وC++ وHTML/CSS وGit وGitHub ولينكس وبروتوكولات الشبكات وتقسيمها وتحليل حركة البيانات"
-      ]
+      ],
+      "short": "Python, C++, HTML/CSS, Git, GitHub, Linux, TCP/IP, DNS"
     },
     {
       "title": [
@@ -207,7 +210,19 @@
       ],
       "url": "",
       "alt": "",
-      "source": true
+      "source": true,
+      "family": "access",
+      "focus": [
+        "Adapt the task to different starting points while keeping the same learning goal.",
+        "تنويع طريقة العمل بحسب استعداد الطلبة مع الحفاظ على هدف واحد للدرس."
+      ],
+      "example": [
+        "Is the function even? Offer a table, a graph or an equation. Ask each group to use its chosen representation to explain what happens when the sign of the input changes.",
+        "هل الدالة زوجية؟ تختار كل مجموعة جدولًا أو رسمًا أو معادلة، ثم تشرح بطريقتها ماذا يحدث لقيمة الدالة عند تغيير إشارة المدخل."
+      ],
+      "cvLabel": "Differentiated Instruction",
+      "cvGroup": "Inclusive teaching",
+      "cvNote": "One goal, three ways to explain symmetry — a table, a graph or an equation."
     },
     {
       "id": "26",
@@ -226,7 +241,16 @@
       ],
       "url": "",
       "alt": "",
-      "source": true
+      "source": true,
+      "family": "maths",
+      "focus": [
+        "Use digital representations to connect a mathematical expression to its graph.",
+        "الربط بين التعبير الجبري وشكله البياني باستخدام أدوات رقمية تتيح للطالب التجريب."
+      ],
+      "example": [
+        "In the interactive lesson, move the point on the curve and compare the two outputs at opposite inputs. Ask for one pair that rules out even symmetry, then check the algebra.",
+        "حرّك النقطة في الدرس التفاعلي وقارن قيمتي الدالة عند عدد ومعكوسه الجمعي. اطلب مثالًا واحدًا ينفي زوجية الدالة، ثم تحقّق منه جبريًا."
+      ]
     },
     {
       "id": "7",
@@ -245,7 +269,19 @@
       ],
       "url": "",
       "alt": "",
-      "source": true
+      "source": true,
+      "family": "access",
+      "focus": [
+        "Identify barriers in lesson materials and give students more than one way to participate.",
+        "تحديد ما يعيق مشاركة الطالب في الدرس، وتصميم بدائل تتيح له التعبير عن فهمه."
+      ],
+      "example": [
+        "Draw two curves using solid and dashed lines as well as colour. Read the labels aloud, then let students explain the difference by speaking or marking points on the graph.",
+        "ارسم منحنيين بلونين مختلفين، أحدهما متصل والآخر متقطّع. اقرأ التسميات بصوت مسموع، واترك للطالب أن يشرح الفرق شفهيًا أو يحدّد النقاط على الرسم."
+      ],
+      "cvLabel": "Inclusive Learning",
+      "cvGroup": "Inclusive teaching",
+      "cvNote": ""
     },
     {
       "id": "14",
@@ -264,7 +300,19 @@
       ],
       "url": "",
       "alt": "",
-      "source": true
+      "source": true,
+      "family": "feedback",
+      "focus": [
+        "Use shared evidence of student work to decide what to teach next and how to check progress.",
+        "قراءة نماذج من أعمال الطلبة مع الزملاء لاختيار ما يحتاج إلى إعادة شرح وطريقة قياس التقدّم."
+      ],
+      "example": [
+        "Sort anonymous exit tickets into substitution errors, sign errors and correct explanations. Agree on a short follow-up for each group, then check a new problem the next day.",
+        "صنّف بطاقات الخروج من دون أسماء إلى أخطاء تعويض وأخطاء إشارات وتفسيرات سليمة. اتّفق مع زميل على متابعة قصيرة لكل فئة، ثم اختبر الفهم بمسألة جديدة في اليوم التالي."
+      ],
+      "cvLabel": "Data Teams",
+      "cvGroup": "Assessment",
+      "cvNote": "Exit tickets can reveal whether an error came from substitution or a missed minus sign."
     },
     {
       "id": "27",
@@ -302,7 +350,19 @@
       ],
       "url": "",
       "alt": "",
-      "source": true
+      "source": true,
+      "family": "maths",
+      "focus": [
+        "Bring science, technology, engineering, the arts and mathematics together in a design problem.",
+        "دمج العلوم والتكنولوجيا والهندسة والفنون والرياضيات في مهمة تصميم تستند إلى القياس."
+      ],
+      "example": [
+        "Can a sheet of paper support ten coins? Keep the span fixed, try three folds and plot the load each bridge holds. Ask the class to defend a design using the data.",
+        "هل تحمل ورقة عشر قطع نقدية؟ ثبّت المسافة بين الدعامتين وجرّب ثلاث طيّات وسجّل حمولة كل جسر. اطلب من الطلبة تبرير اختيار التصميم بالبيانات."
+      ],
+      "cvLabel": "STEAM",
+      "cvGroup": "Lesson design",
+      "cvNote": ""
     },
     {
       "id": "12",
@@ -321,7 +381,19 @@
       ],
       "url": "",
       "alt": "",
-      "source": true
+      "source": true,
+      "family": "feedback",
+      "focus": [
+        "Organise time, roles and classroom routines so that every student has a part in the lesson.",
+        "تنظيم وقت الحصة وأدوار الطلبة والانتقال بين الأنشطة بما يتيح للجميع المشاركة."
+      ],
+      "example": [
+        "Give one student the keyboard, one the job of predicting the output and one the job of explaining it. Rotate roles after each input so that everyone gets to test an idea.",
+        "يتولّى طالب إدخال القيم، ويتوقّع الثاني الناتج، ويشرح الثالث السبب. بدّل الأدوار بعد كل محاولة حتى تتاح لكل طالب فرصة اختبار فكرته."
+      ],
+      "cvLabel": "Classroom Management",
+      "cvGroup": "Assessment",
+      "cvNote": ""
     },
     {
       "id": "13",
@@ -340,7 +412,19 @@
       ],
       "url": "",
       "alt": "",
-      "source": true
+      "source": true,
+      "family": "maths",
+      "focus": [
+        "Start with a learner’s difficulty, build a first version of a solution and revise it after testing.",
+        "الانطلاق من صعوبة يواجهها المتعلّم، وتصميم حلّ أوّلي ثم تحسينه بناءً على التجربة."
+      ],
+      "example": [
+        "Ask a classmate to follow a set of graphing instructions without help. Mark the first point of confusion, redesign that step and try the revised version with another reader.",
+        "اطلب من زميل رسم منحنى باتّباع تعليمات مكتوبة من دون مساعدة. حدّد أوّل خطوة أربكته، وأعد تصميمها ثم جرّب النسخة مع زميل آخر."
+      ],
+      "cvLabel": "Design Thinking",
+      "cvGroup": "Lesson design",
+      "cvNote": ""
     },
     {
       "id": "16",
@@ -359,7 +443,19 @@
       ],
       "url": "",
       "alt": "",
-      "source": true
+      "source": true,
+      "family": "access",
+      "focus": [
+        "Build reading comprehension by connecting vocabulary, meaning and the reader’s own words.",
+        "تنمية الفهم القرائي بربط المفردات بمعانيها ومساعدة الطفل على التعبير عنها بلغته."
+      ],
+      "example": [
+        "Before solving a word problem, hide the numbers. Ask a pupil to retell the situation and identify the question. Reveal the numbers and decide together which ones matter.",
+        "أخفِ الأعداد في مسألة لفظية. اطلب من أحد الطلبة أن يروي الموقف بكلماته ويحدّد المطلوب. اكشف الأعداد بعد ذلك وناقش معه أيّها يحتاج إليه للحل."
+      ],
+      "cvLabel": "Reading Skills",
+      "cvGroup": "Inclusive teaching",
+      "cvNote": ""
     },
     {
       "id": "9",
@@ -378,7 +474,19 @@
       ],
       "url": "",
       "alt": "",
-      "source": true
+      "source": true,
+      "family": "digital",
+      "focus": [
+        "Examine where AI can support planning and how a teacher can check the accuracy of its output.",
+        "دراسة استخدام الذكاء الاصطناعي في تخطيط الدروس وتقييم دقّة المحتوى الذي يولّده."
+      ],
+      "example": [
+        "Show a generated solution that loses a minus sign. Ask pairs to find the first incorrect line and use a numerical substitution to demonstrate why it fails.",
+        "اعرض حلًا مولّدًا سقطت منه إشارة سالبة. يعمل الطلبة في أزواج لتحديد أول سطر خاطئ وإثبات الخطأ بالتعويض العددي."
+      ],
+      "cvLabel": "AI in Education",
+      "cvGroup": "Lesson design",
+      "cvNote": ""
     },
     {
       "id": "11",
@@ -397,7 +505,19 @@
       ],
       "url": "",
       "alt": "",
-      "source": true
+      "source": true,
+      "family": "digital",
+      "focus": [
+        "Set a learning goal, specify the audience and refine instructions to improve a generated task.",
+        "تحديد الهدف والمرحلة الدراسية وصياغة التعليمات وتحسينها للحصول على نشاط مناسب."
+      ],
+      "example": [
+        "Compare “write a question on fractions” with a request for a pupil to draw two equivalent fractions and explain the drawing. Which task reveals more about the pupil’s thinking?",
+        "قارن بين طلب كتابة سؤال عن الكسور وطلب تصميم مهمة يرسم فيها الطالب كسرين متكافئين ويشرح رسمه. أيّ المهمتين تكشف أكثر عن تفكيره؟"
+      ],
+      "cvLabel": "Prompt Engineering",
+      "cvGroup": "Digital learning",
+      "cvNote": ""
     },
     {
       "id": "15",
@@ -416,7 +536,19 @@
       ],
       "url": "",
       "alt": "",
-      "source": true
+      "source": true,
+      "family": "feedback",
+      "focus": [
+        "Plan online discussions with a clear learning purpose and boundaries for sharing.",
+        "تصميم نقاش رقمي له هدف تعليمي واضح وضوابط للمشاركة والنشر."
+      ],
+      "example": [
+        "Post two graphs in a closed class space and ask which has symmetry about the vertical axis. Have students support their vote with a pair of coordinates, then discuss a counterexample.",
+        "اعرض رسمين في مساحة الصف المغلقة واسأل أيّهما متماثل حول المحور الرأسي. يبرّر الطالب تصويته بإحداثيات نقطتين، ثم يناقش الصف مثالًا مضادًا."
+      ],
+      "cvLabel": "Social Media in Education",
+      "cvGroup": "Digital learning",
+      "cvNote": ""
     },
     {
       "id": "17",
@@ -435,7 +567,19 @@
       ],
       "url": "",
       "alt": "",
-      "source": true
+      "source": true,
+      "family": "digital",
+      "focus": [
+        "Develop responsible online collaboration habits, from organising files to sharing work safely.",
+        "تنمية عادات العمل الجماعي المسؤول عبر الإنترنت، من تنظيم الملفات إلى مشاركة العمل بأمان."
+      ],
+      "example": [
+        "Give teams a shared spreadsheet of fictional measurements. Assign editing and review roles, compare revisions and ask which sharing settings keep the file within the class.",
+        "وزّع جدول قياسات افتراضية على مجموعات. حدّد من يحرّر ومن يراجع، ثم قارن التعديلات وناقش إعدادات المشاركة التي تُبقي الملف ضمن الصف."
+      ],
+      "cvLabel": "Digital Culture",
+      "cvGroup": "Digital learning",
+      "cvNote": ""
     },
     {
       "id": "23",
@@ -696,6 +840,30 @@
       "url": "",
       "alt": "",
       "source": true
+    }
+  ],
+  "paths": [
+    {
+      "title": [
+        "SOC Analyst",
+        "محلّل عمليات الأمن السيبراني"
+      ],
+      "body": [
+        "Investigating security alerts through logs, network traffic and endpoint data.",
+        "تحليل التنبيهات الأمنية بالرجوع إلى السجلّات وحركة الشبكة وبيانات الأجهزة."
+      ],
+      "url": "https://eng-ameenab.github.io/"
+    },
+    {
+      "title": [
+        "Penetration Tester",
+        "مختبِر اختراق"
+      ],
+      "body": [
+        "Assessing systems in authorised labs and documenting findings and recommendations.",
+        "تقييم الأنظمة في مختبرات مصرّح بها وتوثيق النتائج والتوصيات."
+      ],
+      "url": "https://eng-ameenab.github.io/pentest/"
     }
   ]
 }

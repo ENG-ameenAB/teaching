@@ -24,13 +24,38 @@ function buildCV(d){
  put('Title',[seg(d.full[0],true,25)]);
  put('Jobtarget',[seg(d.role[0],true,13,blue)]);
  put('Contact',[s(d.place[0]),gap(),{...a(d.phone,'tel:'+d.phone.replace(/[^+0-9]/g,'')),contact:'phone'},gap(),a(d.email,'mailto:'+d.email)]);
- put('Contact',[a(display(siteURL),siteURL),gap(),a('LinkedIn',website(d.linkedin)),gap(),a('Teaching demonstration',website(d.video))]);
+ put('Contact',[a(display(siteURL),siteURL),gap(),a('LinkedIn',website(d.linkedin)),gap(),a('Teaching certificates',siteURL+'#methods')]);
  head('Professional Summary');body(d.summary[0]);
  if(d.work.length)head('Experience');
  for(const r of d.work){
   put('Heading2',[seg(r.title[0],true),s('  |  '+r.org[0])],side(r.time[0]));
   for(const line of lines(r.points[0]))put('Experience',[seg(line)])
  }
+ const methods=d.records.filter(r=>r.family);
+ const record=id=>d.records.find(r=>r.id===id),course=(r,label)=>a(label||r.title[0],siteURL+'#record-'+r.id);
+ if(methods.length){
+  head('Teaching Methods & Professional Development');
+  const academy=methods.filter(r=>r.org[0]==='Queen Rania Teacher Academy');
+  if(academy.length){
+   put('Course',[seg(academy[0].org[0],true),s('   |   '+academy.length+' completed course'+(academy.length===1?'':'s'))],a('Classroom examples',siteURL+'#methods'));
+   const groups=new Map();
+   for(const r of academy){
+    const key=r.cvGroup||'Further training';
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(r)
+   }
+   for(const [key,group] of groups){
+    const items=[s(key+'     ',true)];
+    group.forEach((r,j)=>{if(j)items.push(s('   ·   '));items.push(course(r,r.cvLabel))});
+    put('Details',items);
+    for(const r of group)if(r.cvNote)put('Details',[s(r.cvNote)])
+   }
+  }
+  const online=record('26');
+  if(online&&methods.includes(online))put('Course',[course(online),s('   |   '+online.type[0])],side(online.org[0]));
+ }
+ const competition=record('27');
+ if(competition)put('Course',[s(competition.title[0]+'   |   '+competition.type[0])],course(competition,'View record'));
  head('Sample Lesson');
  put('Heading2',[seg(d.lesson[0],true),s('   '+d.segment)],a('Watch on YouTube',website(d.video)));
  body(d.videoNote[0]);
@@ -39,16 +64,10 @@ function buildCV(d){
   put('Course',[seg(r.title[0],true)],side(r.time[0]),{keep:true});
   put('Details',[s(r.org[0])])
  }
- if(d.skills.length)head('Teaching Skills and Tools');
- for(const r of d.skills)put('Skill',[s(r.title[0],true)],s(r.body[0]));
- if(d.records.length)head('Selected Professional Development');
- const teaching=d.records.filter(x=>x.group==='practice'&&x.org[0]===d.records.find(z=>z.group==='practice').org[0]).slice(0,3);
- if(teaching.length)put('Details',[s(teaching[0].org[0]+'   ',true),s(teaching.map(r=>r.title[0]).join(', '))]);
- for(const r of d.records.filter(x=>['26','27'].includes(x.id))){
-  put('Course',[s(r.title[0]),s('  |  '+r.type[0])],a('View record',siteURL+'#record-'+r.id))
- }
- for(const r of d.records.filter(x=>x.group==='cyber'&&(/certification/i.test(x.type[0])||['ccda','crts'].includes(x.id))).slice(0,4))put('Course',[s(r.title[0])],side(r.org[0]));
- put('Details',[a('View the full record of courses and certificates',siteURL+'#archive')]);
+ if(d.skills.length)head('Skills & Languages');
+ for(const r of d.skills)put('Skill',[s(r.title[0],true)],s(r.short||r.body[0]));
+ const certs=d.records.filter(x=>x.group==='cyber'&&(/certification/i.test(x.type[0])||['ccda','crts'].includes(x.id)));
+ if(certs.length)put('Course',[s('Certifications   ',true),s(certs.map(r=>r.title[0]).join('   ·   '))],a('All records',siteURL+'#archive'));
  return rows;
 }
 const W=595.3,H=841.9,M=48.2,wide=W-2*M;
